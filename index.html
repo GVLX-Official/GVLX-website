@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10213a">
+<title>GVLX ROLEPLAY | Official Portal</title>
+<style>
+:root{--navy:#10213a;--navy2:#1b3555;--gold:#c9ad76;--bg:#f3f6fa;--ink:#172538;--muted:#68778a;--line:#dce3eb;--white:#fff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,"Noto Sans KR",sans-serif;line-height:1.65}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+.topline{height:5px;background:var(--gold)}
+header{position:sticky;top:0;z-index:10;background:var(--navy);color:#fff;box-shadow:0 4px 18px #08142635}
+.head{max-width:1160px;margin:auto;padding:14px 22px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:11px;color:white;text-decoration:none}.seal{width:44px;height:44px;border:2px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-weight:900;font-size:12px}.brand b{display:block;letter-spacing:2px;font-size:18px}.brand small{display:block;color:#c3cedb;font-size:10px;letter-spacing:1.4px}
+nav{display:flex;gap:4px;align-items:center;flex-wrap:wrap}nav button{border:0;background:transparent;color:#e8edf4;padding:10px 11px;border-radius:4px;font-weight:700;font-size:13px}nav button:hover,nav button.active{background:#ffffff1b;color:white}.discord{background:var(--gold)!important;color:#172538!important}
+.mobile{display:none;background:transparent;color:white;border:1px solid #ffffff70;border-radius:4px;padding:8px 11px}
+.hero{color:white;background:linear-gradient(105deg,#0c1a2feF,#183858e8),radial-gradient(circle at 80% 20%,#52789a,transparent 45%);padding:75px 22px 68px}
+.hero-inner,.strip-inner,main,.foot-inner{max-width:1160px;margin:auto}.eyebrow{font-size:11px;font-weight:800;letter-spacing:3px;color:var(--gold);text-transform:uppercase}
+.hero h1{font-size:clamp(38px,6vw,66px);letter-spacing:3px;line-height:1.1;margin:13px 0}.hero p{max-width:680px;color:#d4deea;font-size:16px;margin:0 0 25px}
+.actions{display:flex;gap:11px;flex-wrap:wrap}.btn{border:1px solid transparent;border-radius:4px;padding:11px 17px;font-weight:800}.gold{background:var(--gold);color:#172538}.outline{background:transparent;border-color:#ffffff80;color:white}.light{background:#eaf0f6;color:var(--navy)}.blue{background:var(--navy2);color:white}
+.strip{background:white;border-bottom:1px solid var(--line)}.strip-inner{padding:13px 22px;color:var(--muted);font-size:13px}.strip b{color:var(--navy)}
+main{padding:38px 22px 75px}.page{display:none}.page.active{display:block;animation:appear .2s ease}@keyframes appear{from{opacity:.4;transform:translateY(5px)}to{opacity:1;transform:none}}
+.section-head{margin-bottom:24px}.section-head .eyebrow{color:#426b92;letter-spacing:2px}.section-head h2{color:var(--navy);font-size:30px;margin:5px 0}.section-head p{color:var(--muted);margin:0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.card{background:white;border:1px solid var(--line);border-radius:6px;padding:21px;box-shadow:0 5px 18px #172b4208}.card h3{color:var(--navy);margin:0 0 8px;font-size:18px}.card p{color:var(--muted);margin:0}.icon{width:38px;height:38px;border-radius:5px;background:#edf2f7;display:grid;place-items:center;margin-bottom:12px}
+.home-columns{display:grid;grid-template-columns:1.3fr .8fr;gap:17px;margin-top:18px}.list{list-style:none;padding:0;margin:0}.list li{padding:12px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px}.tag{font-size:11px;background:#edf2f7;color:#365675;padding:3px 8px;border-radius:3px;white-space:nowrap;height:max-content}
+.notice{margin-top:20px;padding:14px 17px;background:#fff8e9;border:1px solid #ead9b7;border-left:4px solid var(--gold);color:#66532e;border-radius:4px;font-size:13px}
+.table{width:100%;border-collapse:collapse;background:white;border:1px solid var(--line)}.table th,.table td{text-align:left;padding:13px 15px;border-bottom:1px solid var(--line)}.table th{background:#eaf0f6;color:var(--navy);font-size:13px}.table td{font-size:14px}
+.form-wrap{max-width:850px;background:white;border:1px solid var(--line);border-radius:6px;padding:24px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:13px;font-weight:800;color:var(--navy)}.field input,.field select,.field textarea{width:100%;padding:11px 12px;border:1px solid #cbd5e0;border-radius:4px;background:#fff}.field textarea{min-height:135px;resize:vertical}.hint{font-size:12px;color:var(--muted)}.check{display:flex;gap:9px;align-items:flex-start;margin:17px 0;color:#59687a;font-size:13px}.success{display:none;background:#eaf7ef;border:1px solid #b9dfc6;color:#205b34;padding:13px;border-radius:4px;margin-top:14px}.faq details{background:white;border:1px solid var(--line);padding:14px 17px;margin-bottom:9px;border-radius:5px}.faq summary{font-weight:800;color:var(--navy);cursor:pointer}.faq p{color:var(--muted);margin-bottom:0}
+footer{background:#0b192b;color:#c4cfdd;padding:32px 22px}.foot-inner{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.foot-inner b{color:white;letter-spacing:2px}.foot-inner small{display:block;color:#8d9bad;margin-top:6px}
+@media(max-width:850px){.head{flex-wrap:wrap}.mobile{display:block}nav{display:none;width:100%;justify-content:flex-start}nav.open{display:flex}.grid{grid-template-columns:1fr 1fr}.home-columns{grid-template-columns:1fr}}
+@media(max-width:560px){.grid,.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.hero{padding:53px 20px}.hero p{font-size:14px}.section-head h2{font-size:25px}.form-wrap{padding:16px}.head{padding:12px 16px}.brand b{font-size:16px}}
+</style>
+</head>
+<body>
+<div class="topline"></div>
+<header><div class="head">
+<a class="brand" href="#" onclick="showPage('home');return false"><span class="seal">GVLX</span><span><b>GVLX ROLEPLAY</b><small>OFFICIAL COMMUNITY PORTAL</small></span></a>
+<button class="mobile" onclick="document.getElementById('nav').classList.toggle('open')">☰ 메뉴</button>
+<nav id="nav">
+<button class="active" data-page="home">홈</button>
+<button data-page="notices">공지사항</button>
+<button data-page="laws">법률 및 규정</button>
+<button data-page="complaint">민원 신청</button>
+<button data-page="agencies">기관 안내</button>
+<button data-page="support">고객지원</button>
+<button data-page="account">계정 / 관리자</button>
+<button onclick="showPage('account')">계정 / 로그인</button>
+<button class="discord" onclick="alert('index.html에서 디스코드 초대 링크를 설정해 주세요.')">DISCORD JOIN ↗</button>
+</nav></div></header>
+
+<section class="hero"><div class="hero-inner">
+<div class="eyebrow">Greenville Roleplay Community</div><h1>GVLX ROLEPLAY</h1>
+<p>현실적인 역할 수행과 체계적인 커뮤니티 운영을 지향하는 GVLX 공식 포털입니다. 공지사항, 법률 및 규정, 기관 정보와 민원 서비스를 확인하세요.</p>
+<div class="actions"><button class="btn gold" onclick="showPage('complaint')">민원 신청하기</button><button class="btn outline" onclick="showPage('laws')">법률 및 규정 확인</button></div>
+</div></section>
+<div class="strip"><div class="strip-inner"><b>GVLX</b> 공식 커뮤니티 포털　 •　 Greenville 기반 RP 커뮤니티　 •　 정확한 안내와 공정한 운영</div></div>
+
+<main>
+<section class="page active" id="home">
+<div class="section-head"><div class="eyebrow">Welcome to GVLX</div><h2>GVLX 공식 포털에 오신 것을 환영합니다.</h2><p>서버 이용에 필요한 주요 정보와 서비스를 한곳에서 확인할 수 있습니다.</p></div>
+<div class="grid">
+<article class="card"><div class="icon">📢</div><h3>공지사항</h3><p>서버 운영 공지와 업데이트, 이벤트 소식을 확인하세요.</p><br><button class="btn light" onclick="showPage('notices')">공지 확인 →</button></article>
+<article class="card"><div class="icon">📜</div><h3>법률 및 규정</h3><p>GVLX에서 시행하는 법률과 서버 이용 규정을 확인하세요.</p><br><button class="btn light" onclick="showPage('laws')">규정 확인 →</button></article>
+<article class="card"><div class="icon">📝</div><h3>민원 신청</h3><p>불편사항, 신고 및 건의사항을 운영진에게 접수하세요.</p><br><button class="btn light" onclick="showPage('complaint')">민원 접수 →</button></article>
+</div>
+<div class="home-columns">
+<div class="card"><h3>최근 공지사항</h3><ul class="list"><li><span>GVLX 공식 홈페이지 오픈 안내</span><span class="tag">안내</span></li><li><span>서버 이용 규정 확인 안내</span><span class="tag">필독</span></li><li><span>기관별 모집 공고 확인 안내</span><span class="tag">모집</span></li></ul><p class="hint">※ 예시 게시글입니다. 실제 공지로 수정해 주세요.</p></div>
+<div class="card"><h3>주요 기관</h3><ul class="list"><li><span>WSP</span><span class="tag">State Patrol</span></li><li><span>OCSO</span><span class="tag">Sheriff's Office</span></li></ul><button class="btn light" style="margin-top:14px" onclick="showPage('agencies')">기관 안내 →</button></div>
+</div>
+<div class="notice"><b>안내</b><br>본 홈페이지는 GVLX 커뮤니티의 게임 내 역할 수행 및 운영 안내를 위한 팬 커뮤니티 포털이며, 실제 정부기관 또는 법 집행기관과 무관합니다.</div>
+</section>
+
+<section class="page" id="notices">
+<div class="section-head"><div class="eyebrow">News & Updates</div><h2>공지사항</h2><p>GVLX의 주요 소식과 운영 안내를 확인할 수 있습니다.</p></div>
+<table class="table"><thead><tr><th>분류</th><th>제목</th><th>작성일</th></tr></thead><tbody>
+<tr><td><span class="tag">안내</span></td><td>GVLX 공식 홈페이지 오픈 안내</td><td>2026.12.09</td></tr>
+<tr><td><span class="tag">필독</span></td><td>서버 이용 전 법률 및 규정 확인 안내</td><td>2026.12.09</td></tr>
+<tr><td><span class="tag">모집</span></td><td>기관별 모집 정보는 디스코드 공지를 확인해 주세요.</td><td>2026.12.09</td></tr>
+</tbody></table><p class="hint">현재 예시 게시글입니다. 실제 공지사항으로 교체해 사용하세요.</p>
+</section>
+
+<section class="page" id="laws">
+<div class="section-head"><div class="eyebrow">Rules & Regulations</div><h2>법률 및 규정</h2><p>원활한 역할 수행을 위해 관련 규정을 숙지해 주세요.</p></div>
+<div class="grid">
+<article class="card"><h3>도로교통법</h3><p>도로 주행, 차선 이용, 제한속도 및 교통질서에 관한 규정.</p></article>
+<article class="card"><h3>서버 운영 규정</h3><p>서버 이용 수칙, 운영진 안내 및 커뮤니티 질서에 관한 규정.</p></article>
+<article class="card"><h3>RP 진행 규정</h3><p>역할 수행 중 지켜야 할 기본 원칙과 상황별 진행 기준.</p></article>
+<article class="card"><h3>기관별 운영 규정</h3><p>WSP, OCSO 등 각 기관의 조직 운영 및 활동 기준.</p></article>
+<article class="card"><h3>위반 및 처벌 기준</h3><p>규정 위반 유형과 운영진의 조치 기준을 안내하는 영역.</p></article>
+</div><div class="notice"><b>참고:</b> 위 항목은 기본 틀입니다. 실제 GVLX에서 확정한 조항과 처벌 기준을 운영진이 입력해 주세요.</div>
+</section>
+
+<section class="page" id="complaint">
+<div class="section-head"><div class="eyebrow">Public Service</div><h2>민원 신청</h2><p>불편사항, 신고 및 건의사항을 접수하는 민원 창구입니다.</p></div>
+<div class="form-wrap">
+<form id="complaintForm"><div class="form-grid">
+<div class="field"><label for="kind">민원 종류 *</label><select id="kind" required><option value="">선택해 주세요</option><option>일반 민원</option><option>유저 신고</option><option>운영진 신고</option><option>건의사항</option><option>기관 관련 민원</option><option>기타</option></select></div>
+<div class="field"><label for="title">민원 제목 *</label><input id="title" required maxlength="100" placeholder="민원 제목"></div>
+<div class="field"><label for="roblox">신청자 Roblox 닉네임 *</label><input id="roblox" required placeholder="Roblox 닉네임"></div>
+<div class="field"><label for="discord">신청자 Discord 닉네임 *</label><input id="discord" required placeholder="Discord 닉네임"></div>
+<div class="field"><label for="contact">연락 가능한 방법</label><input id="contact" placeholder="선택 입력"></div>
+<div class="field"><label for="target">신고 대상 닉네임</label><input id="target" placeholder="해당하는 경우 입력"></div>
+<div class="field"><label for="agency">소속 기관</label><select id="agency"><option value="">해당 없음</option><option>WSP</option><option>OCSO</option><option>기타</option></select></div>
+<div class="field"><label for="date">사건 발생 날짜 및 시간</label><input id="date" type="datetime-local"></div>
+<div class="field"><label for="place">사건 발생 장소</label><input id="place" placeholder="선택 입력"></div>
+<div class="field"><label for="evidence">증거 자료 링크</label><input id="evidence" type="url" placeholder="이미지 또는 동영상 링크"></div>
+<div class="field full"><label for="details">상세 내용 *</label><textarea id="details" required placeholder="민원 내용을 구체적으로 작성해 주세요."></textarea></div>
+</div>
+<label class="check"><input type="checkbox" id="agree" required><span>허위 신고 및 악의적인 민원은 제재 대상이 될 수 있으며, 제출한 내용은 민원 처리 목적으로 운영진이 확인하는 데 동의합니다. 타인의 개인정보를 무단으로 기재하지 않겠습니다. *</span></label>
+<button class="btn blue" type="submit">민원 제출하기</button>
+<div class="success" id="success">민원 내용이 이 브라우저에서 준비되었습니다. 현재 사이트는 시연용이며 운영진에게 실제 전송되지는 않습니다. 아래에서 내용을 다운로드해 운영진에게 전달해 주세요.</div>
+<button class="btn light" type="button" id="download" style="display:none;margin-top:10px">민원 내용 다운로드 (.txt)</button>
+</form>
+</div>
+<div class="notice"><b>개인정보 안내</b><br>민원에는 비밀번호, 전화번호, 주소 등 민감한 개인정보를 작성하지 마세요. 실제 접수 기능을 사용하려면 운영진이 관리하는 안전한 폼 또는 서버 연동이 필요합니다.</div>
+</section>
+
+<section class="page" id="agencies">
+<div class="section-head"><div class="eyebrow">Departments</div><h2>기관 안내</h2><p>GVLX 커뮤니티 내 주요 기관을 소개합니다.</p></div>
+<div class="grid">
+<article class="card"><div class="icon">★</div><h3>WSP</h3><p><b>Washington State Patrol</b><br>주요 도로의 교통 질서 유지 및 순찰 역할을 수행하는 기관입니다.</p></article>
+<article class="card"><div class="icon">⚖</div><h3>OCSO</h3><p><b>Orange County Sheriff's Office</b><br>지역 치안 유지와 신고 대응 등 보안관 업무를 수행하는 기관입니다.</p></article>
+<article class="card"><div class="icon">＋</div><h3>기관 모집 안내</h3><p>기관별 모집 일정과 지원 조건은 공식 디스코드 공지를 확인해 주세요.</p></article>
+</div>
+</section>
+
+<section class="page" id="support">
+<div class="section-head"><div class="eyebrow">Help Center</div><h2>고객지원</h2><p>자주 묻는 질문과 문의 방법을 확인하세요.</p></div>
+<div class="faq">
+<details><summary>GVLX에 참여하려면 어떻게 해야 하나요?</summary><p>공식 디스코드 초대 링크를 통해 커뮤니티에 참여한 뒤 안내된 절차를 확인해 주세요.</p></details>
+<details><summary>민원은 어디에서 접수하나요?</summary><p>상단 메뉴의 민원 신청에서 양식을 작성해 주세요. 현재 버전은 시연용으로 실제 전송 기능은 연결되어 있지 않습니다.</p></details>
+<details><summary>법률 및 규정은 어디에서 확인하나요?</summary><p>상단 메뉴의 법률 및 규정 페이지에서 카테고리를 확인할 수 있습니다. 실제 조항은 운영진이 업데이트해야 합니다.</p></details>
+<details><summary>기관 지원은 어떻게 하나요?</summary><p>기관별 모집 일정과 지원 조건은 공식 디스코드 공지를 확인해 주세요.</p></details>
+</div>
+<div class="card" style="margin-top:18px"><h3>추가 문의</h3><p>문의 및 지원은 GVLX 공식 디스코드를 이용해 주세요.</p><button class="btn blue" onclick="alert('index.html에서 디스코드 초대 링크를 설정해 주세요.')">디스코드 바로가기 ↗</button></div>
+</section>
+
+<section class="page" id="account">
+<div class="section-head"><div class="eyebrow">ACCOUNT</div><h2>디스코드 계정 및 관리자 센터</h2><p>디스코드로 로그인하고 개인 관리자 키를 등록하세요.</p></div>
+<div class="card" style="background:white;border:1px solid var(--line);padding:24px;margin-bottom:18px"><div id="gvlxAccountStatus">로그인 상태를 확인하고 있습니다...</div><div class="actions" style="margin-top:14px"><a class="btn gold" href="/auth/discord">Discord로 로그인</a><button class="btn light" id="gvlxLogout" type="button">로그아웃</button></div></div>
+<div class="card" id="gvlxRedeemBox" style="background:white;border:1px solid var(--line);padding:24px;margin-bottom:18px;display:none"><h3>관리자 키 등록</h3><p>운영진에게 받은 개인 키를 입력하세요. 키는 한 번만 사용할 수 있습니다.</p><input id="gvlxAdminKey" placeholder="GVLX-..." style="max-width:500px;padding:12px;border:1px solid var(--line);border-radius:4px"><button class="btn blue" id="gvlxRedeem" type="button">키 등록</button></div>
+<div class="card" id="gvlxAdminBox" style="background:white;border:1px solid var(--line);padding:24px;display:none"><h3>관리자 권한</h3><p id="gvlxAdminMessage"></p><div id="gvlxMasterTools" style="display:none"><h3>최고 관리자 · 키 발급 및 회수</h3><input id="gvlxKeyLabel" placeholder="지급 대상 메모" style="max-width:500px;padding:12px;border:1px solid var(--line)"><button class="btn gold" id="gvlxCreateKey" type="button">새 관리자 키 생성</button><div id="gvlxNewKey" style="margin:12px 0"></div><div id="gvlxKeyList"></div></div></div>
+</section>
+
+</main>
+
+<footer><div class="foot-inner"><div><b>GVLX ROLEPLAY</b><small>Official Community Portal<br>Greenville Roleplay Community</small></div><div><small>© 2026 GVLX. All Rights Reserved.<br>독립적인 팬 커뮤니티이며 실제 정부기관과 무관합니다.</small></div></div></footer>
+<script>
+const pages=[...document.querySelectorAll('.page')];
+function showPage(id){pages.forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('nav [data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id));document.getElementById('nav').classList.remove('open');window.scrollTo({top:0,behavior:'smooth'});}
+document.querySelectorAll('nav [data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+let complaintText='';
+document.getElementById('complaintForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const fields=[['민원 종류','kind'],['민원 제목','title'],['신청자 Roblox 닉네임','roblox'],['신청자 Discord 닉네임','discord'],['연락 방법','contact'],['신고 대상','target'],['소속 기관','agency'],['발생 일시','date'],['발생 장소','place'],['증거 링크','evidence'],['상세 내용','details']];
+ complaintText='GVLX 민원 접수 내용\n====================\n'+fields.map(([label,id])=>label+': '+(document.getElementById(id).value||'미기재')).join('\n')+'\n\n동의: 확인';
+ document.getElementById('success').style.display='block';document.getElementById('download').style.display='inline-block';
+});
+document.getElementById('download').addEventListener('click',()=>{
+ const blob=new Blob([complaintText],{type:'text/plain;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='GVLX_민원내용.txt';a.click();URL.revokeObjectURL(a.href);
+});
+</script>
+
+<script>
+(async()=>{const $=id=>document.getElementById(id);async function api(url,opt={}){const r=await fetch(url,{...opt,headers:{'Content-Type':'application/json',...(opt.headers||{})}});const d=await r.json().catch(()=>({}));if(!r.ok)throw Error(d.error||'요청 실패');return d;}const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));async function keys(){let a=await api('/api/admin/keys');$('gvlxKeyList').innerHTML='<h4>발급한 키</h4><table><tr><th>지급 대상</th><th>상태</th><th>관리</th></tr>'+a.map(x=>`<tr><td>${esc(x.label)}</td><td>${x.revoked_at?'폐기됨':x.used_by?'사용됨':'미사용'}</td><td>${x.revoked_at?'-':`<button class="btn light" data-revoke="${x.id}">키 삭제 / 권한 회수</button>`}</td></tr>`).join('')+'</table>';document.querySelectorAll('[data-revoke]').forEach(b=>b.onclick=async()=>{if(confirm('키를 폐기하고 해당 관리자 권한도 회수할까요?')){try{await api('/api/admin/keys/'+b.dataset.revoke,{method:'DELETE'});await keys()}catch(e){alert(e.message)}}});}try{let me=await api('/api/me');if(!me.loggedIn){$('gvlxAccountStatus').textContent='현재 로그아웃 상태입니다.';}else{$('gvlxAccountStatus').textContent=`로그인: ${me.user.username} (Discord ID: ${me.user.id})`;$('gvlxRedeemBox').style.display=me.isAdmin?'none':'block';if(me.isAdmin){$('gvlxAdminBox').style.display='block';$('gvlxAdminMessage').textContent=me.isMaster?'최고 관리자 권한이 활성화되어 있습니다.':'관리자 권한이 활성화되어 있습니다.';}if(me.isMaster){$('gvlxMasterTools').style.display='block';await keys();}}}catch(e){$('gvlxAccountStatus').textContent=e.message;} $('gvlxRedeem').onclick=async()=>{try{let d=await api('/api/admin/redeem-key',{method:'POST',body:JSON.stringify({key:$('gvlxAdminKey').value})});alert(d.message);location.reload()}catch(e){alert(e.message)}};$('gvlxLogout').onclick=async()=>{try{await api('/auth/logout',{method:'POST'});location.href='/'}catch(e){alert(e.message)}};$('gvlxCreateKey').onclick=async()=>{try{let d=await api('/api/admin/keys',{method:'POST',body:JSON.stringify({label:$('gvlxKeyLabel').value})});$('gvlxNewKey').innerHTML='<p><b>새 키 (지금 복사하세요. 다시 표시되지 않습니다.)</b></p><input id="gvlxOnceKey" readonly style="width:min(100%,500px);padding:12px" value="'+esc(d.key)+'"> <button class="btn blue" id="gvlxCopyKey">복사</button>';$('gvlxCopyKey').onclick=()=>navigator.clipboard.writeText(d.key);await keys()}catch(e){alert(e.message)}};})();
+</script>
+</body></html>
